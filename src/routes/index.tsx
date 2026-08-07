@@ -1,24 +1,48 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Hero } from "@/components/krawp/Hero";
+import { Intro } from "@/components/krawp/Intro";
+import { Solutions } from "@/components/krawp/Solutions";
+import { Experience } from "@/components/krawp/Experience";
+import { Impact } from "@/components/krawp/Impact";
+import { Stories } from "@/components/krawp/Stories";
+import { ModernFarming } from "@/components/krawp/ModernFarming";
+import { LocalContext } from "@/components/krawp/LocalContext";
+import { HowItWorks } from "@/components/krawp/HowItWorks";
+import { Faq } from "@/components/krawp/Faq";
+import { ClosingSection } from "@/components/krawp/ClosingSection";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+const title = "Krawp — Smarter Farming for Better Crop Decisions";
+const description =
+  "Krawp helps farmers understand crop health, identify potential problems and make better farming decisions from their phone.";
+
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <main>
+      <Hero />
+      <Intro />
+      <Solutions />
+      <Experience />
+      <Impact />
+      <Stories />
+      <ModernFarming />
+      <LocalContext />
+      <HowItWorks />
+      <Faq />
+      <ClosingSection />
+    </main>
   );
 }
