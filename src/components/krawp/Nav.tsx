@@ -60,7 +60,7 @@ export function Nav() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2 justify-self-end">
+        <div className="flex shrink-0 items-center gap-2">
           <a
             href="#contact"
             className="hidden rounded-full bg-forest px-5 py-2.5 text-[0.8rem] text-primary-foreground shadow-pill transition-opacity hover:opacity-90 sm:inline-flex"
