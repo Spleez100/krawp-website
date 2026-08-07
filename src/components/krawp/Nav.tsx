@@ -35,13 +35,14 @@ export function Nav() {
 
   return (
     <header className="absolute inset-x-0 top-0 z-50 px-4 pt-5 sm:px-8 sm:pt-7">
-      <div className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3">
         <a
           href="#home"
-          className="flex min-w-0 items-center rounded-full bg-card/80 px-4 py-2 text-forest shadow-pill backdrop-blur-md transition-opacity hover:opacity-80"
+          className="inline-flex shrink-0 items-center rounded-full bg-card/80 px-4 py-2 text-forest shadow-pill backdrop-blur-md transition-opacity hover:opacity-80"
         >
           <KrawpLogo />
         </a>
+
 
         <nav className="hidden items-center gap-1 rounded-full bg-card/75 p-1.5 shadow-pill backdrop-blur-md lg:flex">
           {links.map((l) => (
