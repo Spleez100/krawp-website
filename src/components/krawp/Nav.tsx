@@ -1,14 +1,14 @@
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { KrawpLogo } from "./KrawpLogo";
+import { StoreBadges } from "./StoreBadges";
 
 const links = [
   { label: "Home", href: "#home" },
   { label: "About", href: "#about" },
   { label: "Solutions", href: "#solutions" },
-  { label: "Features", href: "#features" },
-  { label: "Impact", href: "#impact" },
-  { label: "Contact", href: "#contact" },
+  { label: "Success Stories", href: "#stories" },
+  { label: "FAQ", href: "#faq" },
 ];
 
 export function Nav() {
@@ -43,7 +43,6 @@ export function Nav() {
           <KrawpLogo />
         </a>
 
-
         <nav className="hidden items-center gap-1 rounded-full bg-card/75 p-1.5 shadow-pill backdrop-blur-md lg:flex">
           {links.map((l) => (
             <a
@@ -61,12 +60,7 @@ export function Nav() {
         </nav>
 
         <div className="flex shrink-0 items-center gap-2">
-          <a
-            href="#contact"
-            className="hidden rounded-full bg-forest px-5 py-2.5 text-[0.8rem] text-primary-foreground shadow-pill transition-opacity hover:opacity-90 sm:inline-flex"
-          >
-            Contact Us
-          </a>
+          <StoreBadges variant="light" className="hidden xl:flex" />
           <button
             type="button"
             aria-label={open ? "Close menu" : "Open menu"}
@@ -93,16 +87,8 @@ export function Nav() {
                 </a>
               </li>
             ))}
-            <li className="p-1 sm:hidden">
-              <a
-                href="#contact"
-                onClick={() => setOpen(false)}
-                className="block rounded-full bg-forest px-4 py-3 text-center text-sm text-primary-foreground"
-              >
-                Contact Us
-              </a>
-            </li>
           </ul>
+          <StoreBadges className="p-1" />
         </div>
       )}
     </header>
