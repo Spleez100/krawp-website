@@ -1,7 +1,7 @@
-import { ArrowUpRight } from "lucide-react";
 import { images } from "@/assets/images";
 import { KrawpLogo } from "./KrawpLogo";
 import { Reveal } from "./Reveal";
+import { StoreBadges } from "./StoreBadges";
 
 const columns = [
   {
@@ -10,8 +10,8 @@ const columns = [
       { label: "Home", href: "#home" },
       { label: "About", href: "#about" },
       { label: "Solutions", href: "#solutions" },
-      { label: "Features", href: "#features" },
-      { label: "Contact", href: "#contact" },
+      { label: "Success Stories", href: "#stories" },
+      { label: "FAQ", href: "#faq" },
     ],
   },
   {
@@ -25,10 +25,8 @@ const columns = [
     ],
   },
   {
-    title: "Company",
+    title: "Legal",
     items: [
-      { label: "About Krawp", href: "#about" },
-      { label: "Contact", href: "#contact" },
       { label: "Privacy Policy", href: "#contact" },
       { label: "Terms of Service", href: "#contact" },
     ],
@@ -52,32 +50,16 @@ export function ClosingSection() {
         <div className="relative px-5 pt-24 pb-5 sm:px-10 sm:pt-36">
           <Reveal className="mx-auto max-w-3xl text-center">
             <h2 className="display text-[2.1rem] text-primary-foreground sm:text-5xl lg:text-[3.6rem]">
-              Make farming decisions with{" "}
-              <span className="editorial">more confidence</span>.
+              Make Every Farming Decision <span className="editorial">More Informed</span>.
             </h2>
             <p className="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-primary-foreground/85 sm:text-base">
-              Krawp brings useful crop and farming information closer to the people who need
-              it.
+              Krawp brings useful crop and farming information closer to the people who need it.
             </p>
-            <div className="mt-8 flex flex-wrap justify-center gap-2.5">
-              <a
-                href="mailto:hello@krawp.com"
-                className="inline-flex items-center gap-1.5 rounded-full bg-lime px-5 py-2.5 text-sm text-lime-foreground transition-transform duration-500 hover:-translate-y-0.5"
-              >
-                Get Started
-                <ArrowUpRight className="h-4 w-4" />
-              </a>
-              <a
-                href="mailto:hello@krawp.com"
-                className="inline-flex items-center rounded-full border border-primary-foreground/40 px-5 py-2.5 text-sm text-primary-foreground transition-colors duration-500 hover:bg-primary-foreground/10"
-              >
-                Contact Us
-              </a>
-            </div>
+            <StoreBadges variant="light" className="mt-8 justify-center" />
           </Reveal>
 
           <footer className="mx-auto mt-24 max-w-7xl rounded-[1.75rem] bg-card/95 p-6 shadow-lift backdrop-blur-md sm:mt-32 sm:p-10">
-            <div className="grid gap-10 lg:grid-cols-[1.2fr_2fr]">
+            <div className="grid gap-10 lg:grid-cols-[1.2fr_2.4fr]">
               <div>
                 <span className="inline-flex text-forest">
                   <KrawpLogo />
@@ -93,7 +75,7 @@ export function ClosingSection() {
                 </a>
               </div>
 
-              <div className="grid gap-8 sm:grid-cols-3">
+              <div className="grid gap-8 sm:grid-cols-2 xl:grid-cols-4">
                 {columns.map((c) => (
                   <div key={c.title}>
                     <h3 className="text-[0.8rem] text-forest">{c.title}</h3>
@@ -111,6 +93,12 @@ export function ClosingSection() {
                     </ul>
                   </div>
                 ))}
+                <div>
+                  <h3 className="text-[0.8rem] text-forest">Download</h3>
+                  <div className="mt-4 flex flex-col items-start gap-2.5">
+                    <StoreBadges />
+                  </div>
+                </div>
               </div>
             </div>
 
