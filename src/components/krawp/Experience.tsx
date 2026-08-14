@@ -6,6 +6,12 @@ const tabs = [
   {
     label: "Overview",
     caption: "Everything in one place, built for a phone in the field.",
+    image: images.modern1,
+    alt: "Farmers inspecting rows of young crops",
+  },
+  {
+    label: "Farm Assistant",
+    caption: "Have a conversation, ask follow-ups and get timely next steps.",
     image: images.solAssistant,
     alt: "Farmer holding a phone among maize plants",
   },

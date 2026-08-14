@@ -16,6 +16,18 @@ const faqs = [
     a: "Yes. AI is a core part of Krawp's crop analysis and Farm Assistant features. It helps turn crop images and farmer questions into useful information.",
   },
   {
+    q: "Can I talk to the Farm Assistant?",
+    a: "Yes. The Farm Assistant lets you ask farming questions in plain language, as if you were talking to a knowledgeable farmer who knows your crops.",
+  },
+  {
+    q: "Can I have a follow-up conversation?",
+    a: "Yes. You can keep chatting with the Farm Assistant as conditions change. It remembers your farm, your scans and your earlier questions, so follow-ups stay in context.",
+  },
+  {
+    q: "Will Krawp help make my farm more profitable?",
+    a: "Krawp supports more informed decisions that protect yield, reduce avoidable losses and cut waste — the kind of timely next steps that help a farming business grow over time. It supports your own judgement, it does not replace it.",
+  },
+  {
     q: "Can I use Krawp on Android and iPhone?",
     a: "Yes. Krawp is being built for both iOS and Android, with the same account and synchronized information across supported devices.",
   },
@@ -67,9 +79,7 @@ export function Faq() {
                       <span className="text-[0.95rem] text-forest">{f.q}</span>
                       <span
                         className={`grid h-7 w-7 shrink-0 place-items-center rounded-full transition-colors duration-500 ${
-                          isOpen
-                            ? "bg-lime text-lime-foreground"
-                            : "bg-card text-muted-foreground"
+                          isOpen ? "bg-lime text-lime-foreground" : "bg-card text-muted-foreground"
                         }`}
                       >
                         {isOpen ? (

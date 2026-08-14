@@ -6,16 +6,16 @@ const proofPoints = [
     body: "Analyze crop images and identify possible crop health problems.",
   },
   {
-    title: "Cross-Platform",
-    body: "Built for iOS and Android with the same Krawp account.",
+    title: "Conversational Assistant",
+    body: "Ask the Farm Assistant anything about your farm and keep the conversation going.",
+  },
+  {
+    title: "Timely Next Steps",
+    body: "Get clear, practical steps when they're still useful, with follow-up guidance as conditions change.",
   },
   {
     title: "Farm Records",
-    body: "Keep previous crop scans and observations in one place.",
-  },
-  {
-    title: "Practical Guidance",
-    body: "Get explanations of possible causes and recommended next steps.",
+    body: "Keep previous crop scans, notes and conversations in one place.",
   },
 ];
 
@@ -28,8 +28,8 @@ export function Impact() {
             What Krawp <span className="editorial">actually does</span> for a farm.
           </h2>
           <p className="mt-4 max-w-lg text-sm text-muted-foreground">
-            Krawp is a decision-support tool. Each point below describes something the product
-            does today.
+            Krawp is a decision-support tool. Each point below describes something the product does
+            today.
           </p>
         </Reveal>
 

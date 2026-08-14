@@ -21,7 +21,7 @@ const columns = [
       { label: "Weather", href: "#solutions" },
       { label: "Farm Diary", href: "#solutions" },
       { label: "Crop Encyclopedia", href: "#solutions" },
-      { label: "Farm Assistant", href: "#solutions" },
+      { label: "Farm Assistant", href: "#assistant" },
     ],
   },
   {

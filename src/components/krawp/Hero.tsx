@@ -30,9 +30,9 @@ export function Hero() {
                 <span className="editorial">Grow With Confidence</span>.
               </h1>
               <p className="mt-5 max-w-xl text-sm leading-relaxed text-primary-foreground/85 sm:text-base">
-                Krawp uses AI to help farmers identify crop problems, understand what may be
-                causing them, and take practical action before small problems become bigger
-                losses.
+                Krawp uses AI to help farmers identify crop problems, understand what may be causing
+                them, and take practical action before small problems become bigger losses — or
+                simply ask the Farm Assistant and keep the conversation going.
               </p>
 
               <StoreBadges className="mt-7" />

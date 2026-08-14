@@ -17,8 +17,8 @@ const solutions = [
     alt: "Farmers inspecting rows of young crops",
   },
   {
-    title: "Farming Guidance",
-    body: "Get practical recommendations based on the crop problem, available information and your farming context.",
+    title: "Farm Assistant",
+    body: "Talk to the Farm Assistant about your crop, ask follow-up questions as things change and get timely next steps for a more profitable farm.",
     image: images.solAssistant,
     alt: "Young farmer using a smartphone in a maize field",
   },
@@ -76,14 +76,10 @@ export function Solutions() {
                     }`}
                   >
                     <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4">
-                      <span className="truncate text-base text-forest sm:text-lg">
-                        {s.title}
-                      </span>
+                      <span className="truncate text-base text-forest sm:text-lg">{s.title}</span>
                       <span
                         className={`grid h-7 w-7 shrink-0 place-items-center rounded-full transition-colors duration-500 ${
-                          isOpen
-                            ? "bg-lime text-lime-foreground"
-                            : "bg-card text-muted-foreground"
+                          isOpen ? "bg-lime text-lime-foreground" : "bg-card text-muted-foreground"
                         }`}
                       >
                         {isOpen ? (

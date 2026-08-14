@@ -4,6 +4,7 @@ import { Intro } from "@/components/krawp/Intro";
 import { Solutions } from "@/components/krawp/Solutions";
 import { Experience } from "@/components/krawp/Experience";
 import { Impact } from "@/components/krawp/Impact";
+import { Assistant } from "@/components/krawp/Assistant";
 import { Stories } from "@/components/krawp/Stories";
 import { ModernFarming } from "@/components/krawp/ModernFarming";
 import { LocalContext } from "@/components/krawp/LocalContext";
@@ -37,6 +38,7 @@ function Index() {
       <Solutions />
       <Experience />
       <Impact />
+      <Assistant />
       <Stories />
       <ModernFarming />
       <LocalContext />
