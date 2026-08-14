@@ -92,10 +92,6 @@ export function Experience() {
               </span>
             </figcaption>
           </figure>
-          <p className="mt-4 text-xs text-muted-foreground">
-            Product visuals are placeholders — replace with Krawp app screenshots in{" "}
-            <code className="text-forest">src/assets/images.ts</code>.
-          </p>
         </Reveal>
       </div>
     </section>

@@ -6,33 +6,39 @@ import { Reveal } from "./Reveal";
 const solutions = [
   {
     title: "Crop Health",
-    body: "Identify potential crop diseases and understand what may be affecting your crop.",
+    body: "Krawp uses AI to examine crop images and help identify possible diseases or crop health problems.",
     image: images.solCropHealth,
     alt: "Close-up of a maize leaf with disease spots",
   },
   {
+    title: "Crop Monitoring",
+    body: "Monitor crop conditions and keep a record of previous observations.",
+    image: images.modern1,
+    alt: "Farmers inspecting rows of young crops",
+  },
+  {
+    title: "Farming Guidance",
+    body: "Get practical recommendations based on the crop problem, available information and your farming context.",
+    image: images.solAssistant,
+    alt: "Young farmer using a smartphone in a maize field",
+  },
+  {
     title: "Farm Diary",
-    body: "Record farming activities, observations and important events.",
+    body: "Keep important farm observations and activities organized in one place.",
     image: images.solDiary,
     alt: "Farmer writing notes beside a vegetable farm",
   },
   {
-    title: "Weather",
-    body: "Understand weather conditions that matter to your farming activities.",
-    image: images.solWeather,
-    alt: "Rain clouds gathering over farmland",
-  },
-  {
     title: "Crop Encyclopedia",
-    body: "Learn about crops, diseases and practical farming information.",
+    body: "Access useful information about crops, diseases, symptoms, causes, prevention and treatment.",
     image: images.solEncyclopedia,
     alt: "Rows of tomato and pepper crops on red soil",
   },
   {
-    title: "Farm Assistant",
-    body: "Ask questions and receive useful farming guidance.",
-    image: images.solAssistant,
-    alt: "Young farmer using a smartphone in a maize field",
+    title: "Weather & Farm Conditions",
+    body: "Understand weather and environmental conditions that may affect farming decisions.",
+    image: images.solWeather,
+    alt: "Rain clouds gathering over farmland",
   },
 ];
 
@@ -51,7 +57,7 @@ export function Solutions() {
           <h2 className="display mt-6 max-w-2xl text-[2rem] text-forest sm:text-5xl">
             Smart Farming Solutions
             <br />
-            <span className="editorial">That Deliver Real Results</span>
+            <span className="editorial">Made For The Field</span>
           </h2>
         </Reveal>
 

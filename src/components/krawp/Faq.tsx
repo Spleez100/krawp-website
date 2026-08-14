@@ -5,35 +5,31 @@ import { Reveal } from "./Reveal";
 const faqs = [
   {
     q: "What is Krawp?",
-    a: "Krawp is a mobile farming companion. It helps farmers look at crop problems, keep farm records, follow weather conditions and find practical farming information.",
+    a: "Krawp is a farming app that helps farmers understand crop health, identify possible crop problems from images, and get practical information for making better decisions.",
   },
   {
     q: "How does crop scanning work?",
-    a: "You take a photo of the affected part of the crop. Krawp reviews the photo and shows information about what may be affecting it, along with practical next steps to consider.",
+    a: "A farmer takes or uploads a photo of a crop. Krawp analyzes the image and provides information about possible crop health problems, their possible causes, and recommended next steps.",
   },
   {
-    q: "Which crops can Krawp identify?",
-    a: "Krawp is being built around commonly grown crops in Nigeria first, starting with staples such as maize, cassava, tomato and pepper. The list grows as the crop library expands.",
+    q: "Does Krawp use AI?",
+    a: "Yes. AI is a core part of Krawp's crop analysis and Farm Assistant features. It helps turn crop images and farmer questions into useful information.",
   },
   {
     q: "Can I use Krawp on Android and iPhone?",
-    a: "Krawp is built for mobile use. Availability on each app store is announced as each version is released.",
+    a: "Yes. Krawp is being built for both iOS and Android, with the same account and synchronized information across supported devices.",
   },
   {
-    q: "What languages does Krawp support?",
-    a: "English is supported today. Support for widely spoken Nigerian languages is planned.",
+    q: "Does Krawp replace an agricultural expert?",
+    a: "No. Krawp provides information and decision support. Farmers should use their own judgement and seek qualified agricultural advice when necessary.",
+  },
+  {
+    q: "Is Krawp available in Africa?",
+    a: "Krawp is being built first for farmers in Nigeria. Availability in other countries will be announced as the app launches in each market.",
   },
   {
     q: "Can I see my previous scans?",
-    a: "Yes. Past scans and diary entries stay in your account so you can look back at what happened earlier in the season.",
-  },
-  {
-    q: "Does Krawp work without internet?",
-    a: "Scanning needs a connection. Records you have already saved remain viewable, and Krawp is designed to stay usable on slow networks.",
-  },
-  {
-    q: "Is Krawp free?",
-    a: "Core farming features are free to use. Any future paid features will be clearly stated before you use them.",
+    a: "Yes. Past scans and diary entries stay in your account, so you can look back at what happened earlier in the season.",
   },
 ];
 
@@ -41,7 +37,7 @@ export function Faq() {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <section className="px-5 py-20 sm:px-8 sm:py-28">
+    <section id="faq" className="px-5 py-20 sm:px-8 sm:py-28">
       <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
         <Reveal>
           <span className="eyebrow">
