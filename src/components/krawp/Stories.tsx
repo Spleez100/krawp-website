@@ -1,53 +1,46 @@
-import { Quote } from "lucide-react";
 import { images } from "@/assets/images";
 import { Reveal } from "./Reveal";
 
-const stories = [
+const needs = [
   {
-    quote:
-      "Placeholder story — replace with a real farmer account once collected. Describe what changed on the farm after using Krawp.",
-    name: "Farmer name",
-    place: "Location",
-    crop: "Crop / farming type",
+    title: "Identifying crop problems early",
+    body: "A photo of an affected leaf is often the fastest signal a farmer has. Krawp turns that photo into information about what may be happening.",
     image: images.farmer1,
-    alt: "Portrait of a farmer standing in a green field",
+    alt: "Farmer standing in a green field",
   },
   {
-    quote:
-      "Placeholder story — replace with a real farmer account once collected. Keep the language simple and specific.",
-    name: "Farmer name",
-    place: "Location",
-    crop: "Crop / farming type",
+    title: "Finding practical information quickly",
+    body: "Instead of waiting for advice, farmers get an explanation of possible causes and next steps they can weigh against what they know about their farm.",
     image: images.farmer2,
-    alt: "Portrait of a farmer holding fresh tomatoes",
+    alt: "Farmer holding freshly harvested tomatoes",
   },
 ];
 
 export function Stories() {
   return (
-    <section className="px-5 py-20 sm:px-8 sm:py-28">
+    <section id="stories" className="px-5 py-20 sm:px-8 sm:py-28">
       <div className="mx-auto max-w-7xl">
         <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <Reveal>
             <span className="eyebrow">
               <span className="h-1.5 w-1.5 rounded-full bg-lime" />
-              Farmer stories
+              Built around farmers
             </span>
             <h2 className="display mt-6 text-[2rem] text-forest sm:text-5xl">
-              Real Stories Shared
+              Built Around
               <br />
-              <span className="editorial">by Farmers</span>
+              <span className="editorial">Farmers' Needs</span>
             </h2>
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-muted-foreground">
-              We only publish stories farmers have shared with us directly. The cards below
-              are clearly marked placeholders until then.
+              We are developing Krawp around the everyday challenges farmers face when
+              identifying crop problems and finding practical information quickly.
             </p>
           </Reveal>
 
           <div className="-mx-5 flex snap-x gap-3 overflow-x-auto px-5 pb-3 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            {stories.map((s, i) => (
+            {needs.map((s, i) => (
               <Reveal
-                key={i}
+                key={s.title}
                 delay={i * 120}
                 as="article"
                 className="w-[82vw] shrink-0 snap-start sm:w-auto"
@@ -63,14 +56,10 @@ export function Stories() {
                       className="h-48 w-full object-cover transition-transform duration-[1.2s] ease-out hover:scale-[1.04] sm:h-56"
                     />
                   </div>
-                  <Quote className="mt-5 h-4 w-4 text-lime" />
-                  <p className="mt-3 text-[0.95rem] leading-relaxed text-forest">{s.quote}</p>
-                  <div className="mt-6 border-t border-border pt-4">
-                    <p className="text-sm text-forest">{s.name}</p>
-                    <p className="text-xs text-muted-foreground">
-                      {s.place} · {s.crop}
-                    </p>
-                  </div>
+                  <h3 className="mt-5 text-lg text-forest">{s.title}</h3>
+                  <p className="mt-3 text-[0.95rem] leading-relaxed text-muted-foreground">
+                    {s.body}
+                  </p>
                 </div>
               </Reveal>
             ))}

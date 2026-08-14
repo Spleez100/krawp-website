@@ -47,10 +47,16 @@ export function LocalContext() {
               African context
             </span>
             <h2 className="display mt-6 max-w-2xl text-[1.9rem] text-forest sm:text-5xl">
-              Built around the way farmers{" "}
-              <span className="editorial">actually work</span>.
+              Built for the realities of{" "}
+              <span className="editorial">farming in Africa</span>.
             </h2>
           </Reveal>
+
+          <p className="mt-5 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+            Farmers often have limited access to timely crop information and expert
+            agricultural support. Krawp puts practical crop information closer to the farmer,
+            using a smartphone as the starting point.
+          </p>
 
           <div className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
             {points.map((p, i) => (
