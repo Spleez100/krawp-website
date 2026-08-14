@@ -10,9 +10,11 @@ function AppleGlyph() {
 
 function PlayGlyph() {
   return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5 shrink-0" fill="currentColor">
-      <path d="M4 3.2c0-.5.5-.9 1-.6l12.3 7.2c.5.3.5 1 0 1.3L5 18.4c-.5.3-1-.1-1-.6V3.2z" opacity=".95" />
-      <path d="M4 20.8V18l9.2-5.4 2.5 1.5-10.7 6.3c-.5.3-1-.1-1-.6z" opacity=".7" />
+    <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5 shrink-0">
+      <path fill="#00A0FF" d="M3 3L3 12L8.67 12Z" />
+      <path fill="#00E67E" d="M3 12L3 21L8.67 12Z" />
+      <path fill="#FFD500" d="M3 3L8.67 12L20 12Z" />
+      <path fill="#FF3A44" d="M8.67 12L3 21L20 12Z" />
     </svg>
   );
 }
@@ -22,16 +24,11 @@ type BadgeProps = {
   small: string;
   large: string;
   glyph: React.ReactNode;
-  variant?: "dark" | "light";
 };
 
-function Badge({ href, small, large, glyph, variant = "dark" }: BadgeProps) {
+function Badge({ href, small, large, glyph }: BadgeProps) {
   const base =
-    "inline-flex items-center gap-2.5 rounded-full px-4 py-2 transition-transform duration-500 hover:-translate-y-0.5";
-  const skin =
-    variant === "dark"
-      ? "bg-forest text-primary-foreground"
-      : "bg-card text-forest shadow-pill";
+    "inline-flex h-14 w-44 items-center gap-2.5 rounded-full bg-black px-4 text-white ring-1 ring-white/20 ring-inset transition-transform duration-500 hover:-translate-y-0.5";
   const label = `${small} ${large}`;
 
   const inner = (
@@ -47,7 +44,7 @@ function Badge({ href, small, large, glyph, variant = "dark" }: BadgeProps) {
   if (!href) {
     return (
       <span
-        className={`${base} ${skin} cursor-default`}
+        className={`${base} cursor-default`}
         aria-label={label}
         role="link"
         aria-disabled="true"
@@ -58,25 +55,13 @@ function Badge({ href, small, large, glyph, variant = "dark" }: BadgeProps) {
   }
 
   return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noreferrer"
-      className={`${base} ${skin}`}
-      aria-label={label}
-    >
+    <a href={href} target="_blank" rel="noreferrer" className={base} aria-label={label}>
       {inner}
     </a>
   );
 }
 
-export function StoreBadges({
-  variant = "dark",
-  className,
-}: {
-  variant?: "dark" | "light";
-  className?: string;
-}) {
+export function StoreBadges({ className }: { className?: string }) {
   return (
     <div className={`flex flex-wrap items-center gap-2.5 ${className ?? ""}`}>
       <Badge
@@ -84,14 +69,12 @@ export function StoreBadges({
         small="Download on the"
         large="App Store"
         glyph={<AppleGlyph />}
-        variant={variant}
       />
       <Badge
         href={storeLinks.googlePlay}
         small="Get it on"
         large="Google Play"
         glyph={<PlayGlyph />}
-        variant={variant}
       />
     </div>
   );

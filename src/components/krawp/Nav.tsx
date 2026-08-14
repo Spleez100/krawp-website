@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { KrawpLogo } from "./KrawpLogo";
-import { StoreBadges } from "./StoreBadges";
 
 const links = [
   { label: "Home", href: "#home" },
@@ -60,7 +59,6 @@ export function Nav() {
         </nav>
 
         <div className="flex shrink-0 items-center gap-2">
-          <StoreBadges variant="light" className="hidden xl:flex" />
           <button
             type="button"
             aria-label={open ? "Close menu" : "Open menu"}
@@ -88,7 +86,6 @@ export function Nav() {
               </li>
             ))}
           </ul>
-          <StoreBadges className="p-1" />
         </div>
       )}
     </header>

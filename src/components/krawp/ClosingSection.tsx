@@ -55,11 +55,11 @@ export function ClosingSection() {
             <p className="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-primary-foreground/85 sm:text-base">
               Krawp brings useful crop and farming information closer to the people who need it.
             </p>
-            <StoreBadges variant="light" className="mt-8 justify-center" />
+            <StoreBadges className="mt-8 justify-center" />
           </Reveal>
 
           <footer className="mx-auto mt-24 max-w-7xl rounded-[1.75rem] bg-card/95 p-6 shadow-lift backdrop-blur-md sm:mt-32 sm:p-10">
-            <div className="grid gap-10 lg:grid-cols-[1.2fr_2.4fr]">
+            <div className="grid gap-10 lg:grid-cols-[1.2fr_2fr]">
               <div>
                 <span className="inline-flex text-forest">
                   <KrawpLogo />
@@ -75,7 +75,7 @@ export function ClosingSection() {
                 </a>
               </div>
 
-              <div className="grid gap-8 sm:grid-cols-2 xl:grid-cols-4">
+              <div className="grid gap-8 sm:grid-cols-3">
                 {columns.map((c) => (
                   <div key={c.title}>
                     <h3 className="text-[0.8rem] text-forest">{c.title}</h3>
@@ -93,12 +93,6 @@ export function ClosingSection() {
                     </ul>
                   </div>
                 ))}
-                <div>
-                  <h3 className="text-[0.8rem] text-forest">Download</h3>
-                  <div className="mt-4 flex flex-col items-start gap-2.5">
-                    <StoreBadges />
-                  </div>
-                </div>
               </div>
             </div>
 

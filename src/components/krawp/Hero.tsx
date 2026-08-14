@@ -35,7 +35,7 @@ export function Hero() {
                 losses.
               </p>
 
-              <StoreBadges variant="light" className="mt-7" />
+              <StoreBadges className="mt-7" />
             </div>
 
             <div className="mt-9 h-px w-full bg-primary-foreground/25" />
