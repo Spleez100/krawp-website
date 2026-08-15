@@ -7,7 +7,7 @@ export function KrawpLogo({ className }: { className?: string }) {
     <img
       src="/src-assets/krawp-logo.svg"
       alt="Krawp"
-      className={`h-7 w-7 shrink-0 ${className ?? ""}`}
+      className={`h-16 w-16 shrink-0 rounded-3xl bg-white/20 border border-white/10 transition-transform duration-300 hover:scale-105 ${className ?? ""}`}
     />
   );
 }

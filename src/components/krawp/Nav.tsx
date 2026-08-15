@@ -37,9 +37,10 @@ export function Nav() {
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3">
         <a
           href="#home"
-          className="inline-flex shrink-0 items-center rounded-full bg-card/80 px-4 py-2 text-forest shadow-pill backdrop-blur-md transition-opacity hover:opacity-80"
+          className="inline-flex items-center rounded-full bg-card/80 px-6 py-3 text-forest shadow-pill backdrop-blur-md transition-opacity hover:opacity-80"
         >
-          <KrawpLogo />
+          <KrawpLogo className="h-12 w-12 shrink-0" />
+          <span className="ml-3 text-sm font-medium text-forest">Krawp</span>
         </a>
 
         <nav className="hidden items-center gap-1 rounded-full bg-card/75 p-1.5 shadow-pill backdrop-blur-md lg:flex">
