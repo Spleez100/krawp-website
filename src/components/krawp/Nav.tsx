@@ -36,7 +36,7 @@ export function Nav() {
     <header className="absolute inset-x-0 top-0 z-50 px-4 pt-5 sm:px-8 sm:pt-7">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3">
         <a href="#home" className="inline-flex items-center gap-3">
-          <KrawpLogo className="h-20 w-20" />
+          <KrawpLogo src="/src-assets/header-logo-white.svg" className="h-20 w-20" />
         </a>
 
         <nav className="hidden items-center gap-1 rounded-full bg-card/75 p-1.5 shadow-pill backdrop-blur-md lg:flex">
