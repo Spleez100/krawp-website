@@ -62,7 +62,7 @@ export function ClosingSection() {
             <div className="grid gap-10 lg:grid-cols-[1.2fr_2fr]">
               <div>
                 <span className="inline-flex text-forest">
-                  <KrawpLogo className="h-12 w-12" />
+                  <KrawpLogo className="h-20 w-20" />
                 </span>
                 <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">
                   Practical farming information for better crop decisions.
