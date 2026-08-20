@@ -32,8 +32,8 @@ export function Stories() {
               <span className="editorial">Farmers' Needs</span>
             </h2>
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-muted-foreground">
-              We are developing Krawp around the everyday challenges farmers face when
-              identifying crop problems and finding practical information quickly.
+              We are developing Krawp around the everyday challenges farmers face when identifying
+              crop problems and finding practical information quickly.
             </p>
           </Reveal>
 
@@ -46,16 +46,6 @@ export function Stories() {
                 className="w-[82vw] shrink-0 snap-start sm:w-auto"
               >
                 <div className="flex h-full flex-col rounded-[1.75rem] bg-card p-4 shadow-soft">
-                  <div className="overflow-hidden rounded-[1.4rem]">
-                    <img
-                      src={s.image}
-                      alt={s.alt}
-                      loading="lazy"
-                      width={1000}
-                      height={1000}
-                      className="h-48 w-full object-cover transition-transform duration-[1.2s] ease-out hover:scale-[1.04] sm:h-56"
-                    />
-                  </div>
                   <h3 className="mt-5 text-lg text-forest">{s.title}</h3>
                   <p className="mt-3 text-[0.95rem] leading-relaxed text-muted-foreground">
                     {s.body}
