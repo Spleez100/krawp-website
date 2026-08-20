@@ -15,6 +15,7 @@ export function Nav() {
   const [active, setActive] = useState("#home");
 
   useEffect(() => {
+    const header = document.querySelector('header');
     const ids = links.map((l) => l.href.slice(1));
     const io = new IntersectionObserver(
       (entries) => {
@@ -23,14 +24,14 @@ export function Nav() {
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
         if (hit) setActive(`#${hit.target.id}`);
       },
-      { threshold: [0.25, 0.5], rootMargin: "-20% 0px -50% 0px" },
+      { root: header, threshold: [0.25, 0.5], rootMargin: '-50% 0px -50% 0px' },
     );
     ids.forEach((id) => {
       const el = document.getElementById(id);
       if (el) io.observe(el);
     });
     return () => io.disconnect();
-  }, []);
+  }, [header, links]);
 
   return (
     <header className="absolute inset-x-0 top-0 z-50 px-4 pt-5 sm:px-8 sm:pt-7">
