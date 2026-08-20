@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { Menu, X } from "lucide-react";
 import { KrawpLogo } from "./KrawpLogo";
 
@@ -13,9 +13,10 @@ const links = [
 export function Nav() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("#home");
+  const headerRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    const header = document.querySelector('header');
+    const header = headerRef.current;
     const ids = links.map((l) => l.href.slice(1));
     const io = new IntersectionObserver(
       (entries) => {
@@ -31,10 +32,10 @@ export function Nav() {
       if (el) io.observe(el);
     });
     return () => io.disconnect();
-  }, [header, links]);
+  }, [headerRef]);
 
   return (
-    <header className="absolute inset-x-0 top-0 z-50 px-4 pt-5 sm:px-8 sm:pt-7">
+    <header className="absolute inset-x-0 top-0 z-50 px-4 pt-5 sm:px-8 sm:pt-7" ref={headerRef}>
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3">
         <a href="#home" className="inline-flex items-center gap-3">
           <KrawpLogo src="/src-assets/header-logo-white.svg" className="h-20 w-20" />
@@ -68,24 +69,6 @@ export function Nav() {
           </button>
         </div>
       </div>
-
-      {open && (
-        <div className="mx-auto mt-3 max-w-7xl overflow-hidden rounded-3xl bg-card/95 p-3 shadow-lift backdrop-blur-md lg:hidden">
-          <ul className="flex flex-col">
-            {links.map((l) => (
-              <li key={l.href}>
-                <a
-                  href={l.href}
-                  onClick={() => setOpen(false)}
-                  className="block rounded-2xl px-4 py-3 text-sm text-forest transition-colors hover:bg-mist"
-                >
-                  {l.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
     </header>
   );
 }
