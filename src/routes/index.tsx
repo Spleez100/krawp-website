@@ -10,6 +10,8 @@ import { ModernFarming } from "@/components/krawp/ModernFarming";
 import { LocalContext } from "@/components/krawp/LocalContext";
 import { HowItWorks } from "@/components/krawp/HowItWorks";
 import { Faq } from "@/components/krawp/Faq";
+import { Privacy } from "@/components/krawp/Privacy";
+import { Terms } from "@/components/krawp/Terms";
 import { ClosingSection } from "@/components/krawp/ClosingSection";
 
 const title = "Krawp — Smarter Farming for Better Crop Decisions";
@@ -39,6 +41,8 @@ function Index() {
       <Experience />
       <Impact />
       <Assistant />
+      <Privacy />
+      <Terms />
       <Stories />
       <ModernFarming />
       <LocalContext />
