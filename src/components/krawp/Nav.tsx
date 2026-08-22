@@ -2,24 +2,41 @@ import { useEffect, useState, useRef } from "react";
 import { Menu, X } from "lucide-react";
 import { KrawpLogo } from "./KrawpLogo";
 
-const links = [
+const homeLinks = [
   { label: "Home", href: "#home" },
   { label: "About", href: "#about" },
   { label: "Solutions", href: "#solutions" },
   { label: "Success Stories", href: "#stories" },
   { label: "FAQ", href: "#faq" },
-  { label: "Privacy", href: "/privacy" },
-  { label: "Terms", href: "/terms" },
+  { label: "Partnerships", href: "/partnerships" },
 ];
 
-export function Nav() {
+const partnershipsLinks = [
+  { label: "Home", href: "/" },
+  { label: "About", href: "#big-idea" },
+  { label: "Product", href: "#product" },
+  { label: "Impact", href: "#impact" },
+  { label: "Resources", href: "#faq" },
+  { label: "Partnerships", href: "/partnerships", active: true },
+];
+
+type NavProps = {
+  variant?: "home" | "partnerships";
+};
+
+export function Nav({ variant = "home" }: NavProps) {
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState("#home");
+  const [active, setActive] = useState(variant === "home" ? "#home" : "#big-idea");
   const headerRef = useRef<HTMLDivElement | null>(null);
+
+  const links = variant === "partnerships" ? partnershipsLinks : homeLinks;
 
   useEffect(() => {
     const header = headerRef.current;
-    const ids = links.map((l) => l.href.slice(1));
+    const ids = links
+      .map((l) => l.href)
+      .filter((h) => h.startsWith("#"))
+      .map((h) => h.slice(1));
     const io = new IntersectionObserver(
       (entries) => {
         const hit = entries
@@ -27,19 +44,27 @@ export function Nav() {
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
         if (hit) setActive(`#${hit.target.id}`);
       },
-      { root: header, threshold: [0.25, 0.5], rootMargin: '-50% 0px -50% 0px' },
+      { root: header, threshold: [0.25, 0.5], rootMargin: "-50% 0px -50% 0px" },
     );
     ids.forEach((id) => {
       const el = document.getElementById(id);
       if (el) io.observe(el);
     });
     return () => io.disconnect();
-  }, [headerRef]);
+  }, [links, headerRef]);
+
+  const isActive = (href: string) => {
+    if (variant === "partnerships" && href === "/partnerships") return true;
+    return active === href;
+  };
 
   return (
-    <header className="absolute inset-x-0 top-0 z-50 px-4 pt-5 sm:px-8 sm:pt-7" ref={headerRef}>
+    <header
+      className="absolute inset-x-0 top-0 z-50 px-4 pt-5 sm:px-8 sm:pt-7"
+      ref={headerRef}
+    >
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3">
-        <a href="#home" className="inline-flex items-center gap-3">
+        <a href={variant === "partnerships" ? "/partnerships" : "#home"} className="inline-flex items-center gap-3">
           <KrawpLogo src="/src-assets/header-logo-white.svg" className="h-20 w-20" />
         </a>
 
@@ -49,7 +74,7 @@ export function Nav() {
               key={l.href}
               href={l.href}
               className={`rounded-full px-4 py-2 text-[0.8rem] transition-colors duration-500 ${
-                active === l.href
+                isActive(l.href)
                   ? "bg-forest text-primary-foreground"
                   : "text-forest/70 hover:text-forest"
               }`}
@@ -60,6 +85,12 @@ export function Nav() {
         </nav>
 
         <div className="flex shrink-0 items-center gap-2">
+          <a
+            href="#apply"
+            className="hidden rounded-full bg-lime px-5 py-2 text-[0.75rem] font-medium tracking-wide text-lime-foreground transition-transform duration-500 hover:-translate-y-0.5 sm:inline-flex"
+          >
+            Get the App
+          </a>
           <button
             type="button"
             aria-label={open ? "Close menu" : "Open menu"}
@@ -80,7 +111,7 @@ export function Nav() {
               href={l.href}
               onClick={() => setOpen(false)}
               className={`block rounded-full px-4 py-2.5 text-[0.85rem] transition-colors duration-500 ${
-                active === l.href
+                isActive(l.href)
                   ? "bg-forest text-primary-foreground"
                   : "text-forest/70 hover:text-forest"
               }`}
@@ -88,6 +119,13 @@ export function Nav() {
               {l.label}
             </a>
           ))}
+          <a
+            href="#apply"
+            onClick={() => setOpen(false)}
+            className="mt-2 block rounded-full bg-lime px-4 py-2.5 text-center text-[0.85rem] font-medium text-lime-foreground"
+          >
+            Get the App
+          </a>
         </nav>
       )}
     </header>
