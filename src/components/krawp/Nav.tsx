@@ -32,11 +32,12 @@ export function Nav({ variant = "home" }: NavProps) {
   const links = variant === "partnerships" ? partnershipsLinks : homeLinks;
 
   useEffect(() => {
-    const header = headerRef.current;
     const ids = links
       .map((l) => l.href)
       .filter((h) => h.startsWith("#"))
       .map((h) => h.slice(1));
+    if (ids.length === 0) return;
+
     const io = new IntersectionObserver(
       (entries) => {
         const visible = entries.filter((e) => e.isIntersecting);
@@ -44,14 +45,14 @@ export function Nav({ variant = "home" }: NavProps) {
         const hit = visible.sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
         if (hit) setActive(`#${hit.target.id}`);
       },
-      { root: header, threshold: [0.15, 0.3, 0.5], rootMargin: "-20% 0px -20% 0px" },
+      { threshold: [0.1, 0.3, 0.5], rootMargin: "-10% 0px -10% 0px" },
     );
     ids.forEach((id) => {
       const el = document.getElementById(id);
       if (el) io.observe(el);
     });
     return () => io.disconnect();
-  }, [links, headerRef]);
+  }, [links]);
 
   const isActive = (href: string) => {
     if (variant === "partnerships" && href === "/partnerships") return true;

@@ -75,7 +75,9 @@ export function PartnershipsApplication() {
                 ].join("\n");
                 const subject = encodeURIComponent(`Partnership Enquiry — ${fd.get("organisation")}`);
                 const bodyEncoded = encodeURIComponent(body);
-                window.open(`mailto:partnerships@krawp.com?subject=${subject}&body=${bodyEncoded}`, "_self");
+                const link = document.createElement("a");
+                link.href = `mailto:partnerships@krawp.com?subject=${subject}&body=${bodyEncoded}`;
+                link.click();
               }}
             >
               <div className="grid gap-5 sm:grid-cols-2">
