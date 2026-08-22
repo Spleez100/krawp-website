@@ -7,7 +7,6 @@ import { PartnershipsHowItWorks } from "@/components/krawp/partnerships/Partners
 import { PartnershipsModels } from "@/components/krawp/partnerships/PartnershipsModels";
 import { PartnershipsWhatEachSideBrings } from "@/components/krawp/partnerships/PartnershipsWhatEachSideBrings";
 import { PartnershipsImpact } from "@/components/krawp/partnerships/PartnershipsImpact";
-import { PartnershipsStories } from "@/components/krawp/partnerships/PartnershipsStories";
 import { PartnershipsApplication } from "@/components/krawp/partnerships/PartnershipsApplication";
 import { PartnershipsFAQ } from "@/components/krawp/partnerships/PartnershipsFAQ";
 import { PartnershipsFinalCTA } from "@/components/krawp/partnerships/PartnershipsFinalCTA";
@@ -42,7 +41,6 @@ function Partnerships() {
       <PartnershipsModels />
       <PartnershipsWhatEachSideBrings />
       <PartnershipsImpact />
-      <PartnershipsStories />
       <PartnershipsApplication />
       <PartnershipsFAQ />
       <PartnershipsFinalCTA />

@@ -59,6 +59,21 @@ export function PartnershipsApplication() {
               className="mt-8 space-y-5"
               onSubmit={(e) => {
                 e.preventDefault();
+                const fd = new FormData(e.currentTarget);
+                const interests = selectedInterests.join(", ");
+                const body = [
+                  `Name: ${fd.get("name")}`,
+                  `Email: ${fd.get("email")}`,
+                  `Organisation: ${fd.get("organisation")}`,
+                  `Organisation Type: ${fd.get("orgType")}`,
+                  `Country / Region: ${fd.get("country") || "N/A"}`,
+                  `Potential Reach: ${fd.get("reach") || "N/A"}`,
+                  `Interests: ${interests || "N/A"}`,
+                  `Website: ${fd.get("website") || "N/A"}`,
+                  "",
+                  `${fd.get("message")}`,
+                ].join("\n");
+                window.location.href = `mailto:partnerships@krawp.com?subject=Partnership Enquiry — ${fd.get("organisation")}&body=${encodeURIComponent(body)}`;
               }}
             >
               <div className="grid gap-5 sm:grid-cols-2">
