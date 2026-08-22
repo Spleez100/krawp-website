@@ -15,14 +15,14 @@ const sectorTags = [
 
 export function PartnershipsHero() {
   return (
-    <section className="relative px-3 pb-6 pt-24 sm:px-5 sm:pb-10 sm:pt-5">
+    <section className="relative px-3 pb-6 pt-3 sm:px-5 sm:pb-10 sm:pt-5">
       <div className="relative overflow-hidden rounded-[2rem] sm:rounded-[2.75rem]">
         <img
           src={images.partnershipHero}
           alt="African farmers collaborating on a farm, one showing the other something on a smartphone"
           width={1920}
           height={1200}
-          className="h-[28rem] w-full object-cover sm:h-[44rem] lg:h-[46rem]"
+          className="h-[32rem] w-full object-cover sm:h-[44rem] lg:h-[46rem]"
         />
         <div className="absolute inset-0 bg-linear-to-b from-black/50 via-black/30 to-black/70" />
 
