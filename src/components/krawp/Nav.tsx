@@ -8,8 +8,8 @@ const links = [
   { label: "Solutions", href: "#solutions" },
   { label: "Success Stories", href: "#stories" },
   { label: "FAQ", href: "#faq" },
-  { label: "Privacy", href: "#privacy" },
-  { label: "Terms", href: "#terms" },
+  { label: "Privacy", href: "/privacy" },
+  { label: "Terms", href: "/terms" },
 ];
 
 export function Nav() {
