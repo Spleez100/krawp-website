@@ -5,7 +5,7 @@
  */
 export const storeLinks = {
   appStore: null as string | null,
-  googlePlay: "https://drive.google.com/uc?export=download&confirm=t&id=18GHc401fb0GYMbZRb6xFhPbnLyXkSOwb",
+  googlePlay: "https://github.com/Spleez100/krawp-website/releases/download/v1.0.0/krawp.apk",
 };
 
 export const contactEmail = "hello@krawp.com";
