@@ -24,9 +24,10 @@ type BadgeProps = {
   small: string;
   large: string;
   glyph: React.ReactNode;
+  badgeLabel?: string;
 };
 
-function Badge({ href, small, large, glyph }: BadgeProps) {
+function Badge({ href, small, large, glyph, badgeLabel }: BadgeProps) {
   const base =
     "inline-flex h-14 w-44 items-center gap-2.5 rounded-full bg-black px-4 text-white ring-1 ring-white/20 ring-inset transition-transform duration-500 hover:-translate-y-0.5";
   const label = `${small} ${large}`;
@@ -37,6 +38,11 @@ function Badge({ href, small, large, glyph }: BadgeProps) {
       <span className="flex min-w-0 flex-col text-left leading-none">
         <span className="text-[0.6rem] tracking-[0.12em] uppercase opacity-70">{small}</span>
         <span className="mt-0.5 text-[0.85rem] whitespace-nowrap">{large}</span>
+        {badgeLabel && (
+          <span className="mt-0.5 text-[0.55rem] font-semibold tracking-wider uppercase text-lime">
+            {badgeLabel}
+          </span>
+        )}
       </span>
     </>
   );
@@ -44,8 +50,8 @@ function Badge({ href, small, large, glyph }: BadgeProps) {
   if (!href) {
     return (
       <span
-        className={`${base} cursor-default`}
-        aria-label={label}
+        className={`${base} cursor-default opacity-60`}
+        aria-label={`${label} - ${badgeLabel || "Coming Soon"}`}
         role="link"
         aria-disabled="true"
       >
@@ -55,7 +61,7 @@ function Badge({ href, small, large, glyph }: BadgeProps) {
   }
 
   return (
-    <a href={href} target="_blank" rel="noreferrer" className={base} aria-label={label}>
+    <a href={href} className={base} aria-label={label}>
       {inner}
     </a>
   );
@@ -69,6 +75,7 @@ export function StoreBadges({ className }: { className?: string }) {
         small="Download on the"
         large="App Store"
         glyph={<AppleGlyph />}
+        badgeLabel="Coming Soon"
       />
       <Badge
         href={storeLinks.googlePlay}
