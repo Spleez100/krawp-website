@@ -71,6 +71,25 @@ export function Nav() {
           </button>
         </div>
       </div>
+
+      {open && (
+        <nav className="mt-3 rounded-2xl bg-card/95 p-4 shadow-pill backdrop-blur-md lg:hidden">
+          {links.map((l) => (
+            <a
+              key={l.href}
+              href={l.href}
+              onClick={() => setOpen(false)}
+              className={`block rounded-full px-4 py-2.5 text-[0.85rem] transition-colors duration-500 ${
+                active === l.href
+                  ? "bg-forest text-primary-foreground"
+                  : "text-forest/70 hover:text-forest"
+              }`}
+            >
+              {l.label}
+            </a>
+          ))}
+        </nav>
+      )}
     </header>
   );
 }
