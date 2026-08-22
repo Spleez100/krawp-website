@@ -39,12 +39,12 @@ export function Nav({ variant = "home" }: NavProps) {
       .map((h) => h.slice(1));
     const io = new IntersectionObserver(
       (entries) => {
-        const hit = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        const visible = entries.filter((e) => e.isIntersecting);
+        if (visible.length === 0) return;
+        const hit = visible.sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
         if (hit) setActive(`#${hit.target.id}`);
       },
-      { root: header, threshold: [0.25, 0.5], rootMargin: "-50% 0px -50% 0px" },
+      { root: header, threshold: [0.15, 0.3, 0.5], rootMargin: "-20% 0px -20% 0px" },
     );
     ids.forEach((id) => {
       const el = document.getElementById(id);
