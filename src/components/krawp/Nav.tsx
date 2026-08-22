@@ -67,7 +67,7 @@ export function Nav({ variant = "home" }: NavProps) {
       ref={headerRef}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3">
-        <a href={variant === "partnerships" ? "/partnerships" : "#home"} className="inline-flex items-center gap-3">
+        <a href="/" className="inline-flex items-center gap-3">
           <KrawpLogo src="/src-assets/header-logo-white.svg" className="h-20 w-20" />
         </a>
 
