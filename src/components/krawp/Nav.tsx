@@ -32,6 +32,8 @@ export function Nav({ variant = "home" }: NavProps) {
   const links = variant === "partnerships" ? partnershipsLinks : homeLinks;
 
   useEffect(() => {
+    if (variant === "partnerships") return;
+
     const ids = links
       .map((l) => l.href)
       .filter((h) => h.startsWith("#"))
@@ -52,10 +54,10 @@ export function Nav({ variant = "home" }: NavProps) {
       if (el) io.observe(el);
     });
     return () => io.disconnect();
-  }, [links]);
+  }, [links, variant]);
 
   const isActive = (href: string) => {
-    if (variant === "partnerships" && href === "/partnerships") return true;
+    if (variant === "partnerships") return href === "/partnerships";
     return active === href;
   };
 
