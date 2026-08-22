@@ -1,6 +1,11 @@
+import { createFileRoute } from "@tanstack/react-router";
 import { Reveal } from "@/components/krawp/Reveal";
 
-export function Privacy() {
+export const Route = createFileRoute("/privacy")({
+  component: Privacy,
+});
+
+function Privacy() {
   return (
     <section id="privacy" className="px-5 py-20 sm:px-8 sm:py-28">
       <div className="mx-auto max-w-7xl">

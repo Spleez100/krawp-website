@@ -1,6 +1,11 @@
+import { createFileRoute } from "@tanstack/react-router";
 import { Reveal } from "@/components/krawp/Reveal";
 
-export function Terms() {
+export const Route = createFileRoute("/terms")({
+  component: Terms,
+});
+
+function Terms() {
   return (
     <section id="terms" className="px-5 py-20 sm:px-8 sm:py-28">
       <div className="mx-auto max-w-7xl">
