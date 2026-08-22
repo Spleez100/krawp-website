@@ -15,6 +15,7 @@ import modern2 from "./modern-2.jpg";
 import modern3 from "./modern-3.jpg";
 import localContext from "./local-context.jpg";
 import ctaField from "./cta-field.jpg";
+import partnershipHero from "./partnership-hero.png";
 
 export const images = {
   heroField,
@@ -31,4 +32,5 @@ export const images = {
   modern3,
   localContext,
   ctaField,
+  partnershipHero,
 };

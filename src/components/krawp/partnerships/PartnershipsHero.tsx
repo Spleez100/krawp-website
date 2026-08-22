@@ -18,7 +18,7 @@ export function PartnershipsHero() {
     <section className="relative px-3 pb-6 pt-3 sm:px-5 sm:pb-10 sm:pt-5">
       <div className="relative overflow-hidden rounded-[2rem] sm:rounded-[2.75rem]">
         <img
-          src={images.farmer1}
+          src={images.partnershipHero}
           alt="African farmers collaborating on a farm, one showing the other something on a smartphone"
           width={1920}
           height={1200}
