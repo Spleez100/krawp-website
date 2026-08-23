@@ -58,7 +58,7 @@ export function PartnershipsHero() {
                   Become a Partner →
                 </a>
                 <a
-                  href="#contact"
+                  href="mailto:partnerships@krawp.com"
                   className="inline-flex items-center justify-center rounded-full border border-primary-foreground/30 px-5 py-2.5 text-[0.75rem] font-medium tracking-wide text-primary-foreground transition-colors duration-500 hover:bg-primary-foreground/10 sm:px-6 sm:py-3 sm:text-[0.8rem]"
                 >
                   Talk to Our Team
