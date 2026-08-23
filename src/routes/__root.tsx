@@ -91,7 +91,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "Krawp helps farmers understand crop health and make better farming decisions from their phone.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:image", content: "/thumbnail.png" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: "/thumbnail.png" },
     ],
     links: [
       {
