@@ -8,6 +8,7 @@ const homeLinks = [
   { label: "Solutions", href: "#solutions" },
   { label: "Success Stories", href: "#stories" },
   { label: "FAQ", href: "#faq" },
+  { label: "Blog", href: "/blog" },
   { label: "Partnerships", href: "/partnerships" },
 ];
 
@@ -17,6 +18,7 @@ const partnershipsLinks = [
   { label: "Product", href: "#product" },
   { label: "Impact", href: "#impact" },
   { label: "Resources", href: "#faq" },
+  { label: "Blog", href: "/blog" },
   { label: "Partnerships", href: "/partnerships", active: true },
 ];
 
