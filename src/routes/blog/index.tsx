@@ -25,8 +25,8 @@ export const Route = createFileRoute("/blog/")({
     ],
     links: [{ rel: "canonical", href: "https://krawp.com/blog" }],
   }),
-  loader: () => {
-    const posts = getAllPosts();
+  loader: async () => {
+    const posts = await getAllPosts();
     return { posts };
   },
   component: BlogIndex,

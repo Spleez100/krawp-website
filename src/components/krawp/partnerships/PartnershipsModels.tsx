@@ -29,7 +29,7 @@ const models = [
 
 export function PartnershipsModels() {
   return (
-    <section className="bg-card px-5 py-20 sm:px-8 sm:py-28">
+    <section id="product" className="bg-card px-5 py-20 sm:px-8 sm:py-28">
       <div className="mx-auto max-w-7xl">
         <Reveal>
           <h2 className="display max-w-2xl text-[2rem] text-forest sm:text-5xl">

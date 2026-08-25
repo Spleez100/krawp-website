@@ -1,5 +1,3 @@
-import fs from "node:fs";
-import path from "node:path";
 import matter from "gray-matter";
 import { remark } from "remark";
 import html from "remark-html";
@@ -16,39 +14,20 @@ export interface BlogPost {
   readingTime: string;
 }
 
-const postsDir = path.join(process.cwd(), "content/blog");
+// Vite glob imports MDX files at build time — no node:fs needed
+const mdxModules = import.meta.glob("/content/blog/*.mdx", {
+  query: "?raw",
+  import: "default",
+}) as Record<string, () => Promise<string>>;
 
-export function getAllPosts(): Omit<BlogPost, "content">[] {
-  const files = fs.readdirSync(postsDir).filter((f) => f.endsWith(".mdx"));
+async function loadPost(slug: string): Promise<BlogPost | null> {
+  const key = `/content/blog/${slug}.mdx`;
+  const loader = mdxModules[key];
+  if (!loader) return null;
 
-  const posts = files.map((file) => {
-    const slug = file.replace(/\.mdx$/, "");
-    const raw = fs.readFileSync(path.join(postsDir, file), "utf-8");
-    const { data, content } = matter(raw);
-    const stats = readingTime(content);
-
-    return {
-      slug,
-      title: data["title"] as string,
-      date: data["date"] as string,
-      category: data["category"] as string,
-      description: data["description"] as string,
-      author: (data["author"] as string) || "Krawp",
-      readingTime: stats.text.replace("min read", "min"),
-    };
-  });
-
-  return posts.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
-}
-
-export async function getPost(slug: string): Promise<BlogPost | null> {
-  const filePath = path.join(postsDir, `${slug}.mdx`);
-  if (!fs.existsSync(filePath)) return null;
-
-  const raw = fs.readFileSync(filePath, "utf-8");
+  const raw = await loader();
   const { data, content } = matter(raw);
   const stats = readingTime(content);
-
   const processed = await remark().use(html).process(content);
 
   return {
@@ -61,4 +40,28 @@ export async function getPost(slug: string): Promise<BlogPost | null> {
     content: processed.toString(),
     readingTime: stats.text.replace("min read", "min"),
   };
+}
+
+export async function getAllPosts(): Promise<Omit<BlogPost, "content">[]> {
+  const slugs = Object.keys(mdxModules).map((key) => {
+    const parts = key.split("/");
+    return (parts[parts.length - 1] ?? "").replace(/\.mdx$/, "");
+  });
+
+  const posts = await Promise.all(
+    slugs.map(async (slug) => {
+      const post = await loadPost(slug);
+      if (!post) return null;
+      const { content: _, ...rest } = post;
+      return rest;
+    })
+  );
+
+  return posts
+    .filter((p): p is Omit<BlogPost, "content"> => p !== null)
+    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+}
+
+export async function getPost(slug: string): Promise<BlogPost | null> {
+  return loadPost(slug);
 }

@@ -27,8 +27,8 @@ const columns = [
   {
     title: "Legal",
     items: [
-      { label: "Privacy Policy", href: "#contact" },
-      { label: "Terms of Service", href: "#contact" },
+      { label: "Privacy Policy", href: "/privacy" },
+      { label: "Terms of Service", href: "/terms" },
     ],
   },
 ];
