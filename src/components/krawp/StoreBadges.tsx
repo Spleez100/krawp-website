@@ -67,9 +67,9 @@ function Badge({ href, small, large, glyph, badgeLabel }: BadgeProps) {
   );
 }
 
-export function StoreBadges({ className }: { className?: string }) {
+export function StoreBadges({ className, id }: { className?: string; id?: string }) {
   return (
-    <div className={`flex flex-wrap items-center gap-2.5 ${className ?? ""}`}>
+    <div id={id} className={`flex flex-wrap items-center gap-2.5 ${className ?? ""}`}>
       <Badge
         href={storeLinks.appStore}
         small="Download on the"

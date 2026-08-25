@@ -91,7 +91,7 @@ export function Nav({ variant = "home" }: NavProps) {
 
         <div className="flex shrink-0 items-center gap-2">
           <a
-            href="#apply"
+            href={variant === "partnerships" ? "#apply" : "#get-app"}
             className="hidden rounded-full bg-lime px-5 py-2 text-[0.75rem] font-medium tracking-wide text-lime-foreground transition-transform duration-500 hover:-translate-y-0.5 sm:inline-flex"
           >
             Get the App
@@ -125,7 +125,7 @@ export function Nav({ variant = "home" }: NavProps) {
             </a>
           ))}
           <a
-            href="#apply"
+            href={variant === "partnerships" ? "#apply" : "#get-app"}
             onClick={() => setOpen(false)}
             className="mt-2 block rounded-full bg-lime px-4 py-2.5 text-center text-[0.85rem] font-medium text-lime-foreground"
           >

@@ -18,10 +18,27 @@ export function Reveal({
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+
+    const reduceMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion) {
+      setVisible(true);
+      return;
+    }
+
     if (typeof IntersectionObserver === "undefined") {
       setVisible(true);
       return;
     }
+
+    // Reveal immediately if already within (or just below) the viewport.
+    const rect = el.getBoundingClientRect();
+    if (rect.top < (window.innerHeight || 0) && rect.bottom > 0) {
+      setVisible(true);
+      return;
+    }
+
     const io = new IntersectionObserver(
       ([entry]) => {
         if (entry?.isIntersecting) {
@@ -32,7 +49,15 @@ export function Reveal({
       { threshold: 0.12, rootMargin: "0px 0px -8% 0px" },
     );
     io.observe(el);
-    return () => io.disconnect();
+
+    // Safety net: never leave content permanently hidden if the observer
+    // fails to fire (e.g. layout edge cases, fast scrolls, idle timers).
+    const fallback = window.setTimeout(() => setVisible(true), 2500);
+
+    return () => {
+      io.disconnect();
+      window.clearTimeout(fallback);
+    };
   }, []);
 
   const Comp = As as "div";

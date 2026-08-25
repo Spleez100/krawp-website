@@ -35,7 +35,7 @@ export function Hero() {
                 simply ask the Farm Assistant and keep the conversation going.
               </p>
 
-              <StoreBadges className="mt-7" />
+              <StoreBadges id="get-app" className="mt-7" />
             </div>
 
             <div className="mt-9 h-px w-full bg-primary-foreground/25" />
