@@ -7,6 +7,7 @@ export interface BlogPost {
   category: string;
   description: string;
   author: string;
+  image: string;
   content: string;
   readingTime: string;
 }
@@ -42,6 +43,7 @@ export const getAllPostsFn = createServerFn({ method: "GET" }).handler(async () 
         category: data["category"] as string,
         description: data["description"] as string,
         author: (data["author"] as string) || "Krawp",
+        image: (data["image"] as string) || "/blog/cover-crops.jpg",
         content: processed.toString(),
         readingTime: stats.text.replace("min read", "min"),
       } satisfies BlogPost;
@@ -82,6 +84,7 @@ export const getPostFn = createServerFn({ method: "GET" })
       category: data["category"] as string,
       description: data["description"] as string,
       author: (data["author"] as string) || "Krawp",
+      image: (data["image"] as string) || "/blog/cover-crops.jpg",
       content: processed.toString(),
       readingTime: stats.text.replace("min read", "min"),
     } satisfies BlogPost;

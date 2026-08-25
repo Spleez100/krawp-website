@@ -218,6 +218,24 @@
   color: var(--color-forest);
 }
 
+.prose-krawp img {
+  margin: 2rem 0;
+  width: 100%;
+  border-radius: 1.25rem;
+  object-fit: cover;
+}
+
+.prose-krawp figure {
+  margin: 2rem 0;
+}
+
+.prose-krawp figcaption {
+  margin-top: 0.75rem;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--color-muted-foreground);
+}
+
 .prose-krawp ul,
 .prose-krawp ol {
   margin-bottom: 1.25rem;

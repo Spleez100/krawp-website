@@ -32,6 +32,14 @@ export function BlogPost({ post }: { post: BlogPost }) {
         </div>
       </div>
 
+      <img
+        src={post.image}
+        alt={post.title}
+        width={1200}
+        height={675}
+        className="mt-8 aspect-[1200/675] w-full rounded-[1.75rem] object-cover"
+      />
+
       <div className="prose-krawp mt-10" dangerouslySetInnerHTML={{ __html: post.content }} />
     </article>
   );
