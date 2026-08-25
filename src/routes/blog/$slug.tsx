@@ -1,6 +1,6 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import type { BlogPost } from "@/lib/blog";
-import { getPost } from "@/lib/blog";
+import { getPostFn } from "@/lib/blog";
 import { BlogPost as BlogPostComponent } from "@/components/krawp/blog/BlogPost";
 
 export const Route = createFileRoute("/blog/$slug")({
@@ -30,7 +30,7 @@ export const Route = createFileRoute("/blog/$slug")({
     };
   },
   loader: async ({ params }) => {
-    const post = await getPost(params.slug);
+    const post = await getPostFn({ data: params.slug });
     if (!post) throw notFound();
     return { post };
   },

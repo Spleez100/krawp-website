@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { getAllPosts } from "@/lib/blog";
+import { getAllPostsFn } from "@/lib/blog";
 import { BlogCard } from "@/components/krawp/blog/BlogCard";
 import { Reveal } from "@/components/krawp/Reveal";
 
@@ -26,7 +26,7 @@ export const Route = createFileRoute("/blog/")({
     links: [{ rel: "canonical", href: "https://krawp.com/blog" }],
   }),
   loader: async () => {
-    const posts = await getAllPosts();
+    const posts = await getAllPostsFn();
     return { posts };
   },
   component: BlogIndex,

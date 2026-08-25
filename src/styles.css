@@ -133,27 +133,24 @@
 }
 
 /* Scroll reveal — content stays visible if JS is unavailable.
-   The `.js` class is added to <html> via an inline script in __root.tsx
-   before paint, so the hidden state only applies when JS can reveal it. */
+   The hidden state applies by default; a <noscript> style in __root.tsx
+   overrides it when JS is disabled, avoiding hydration mismatches. */
 .reveal {
+  opacity: 0;
+  transform: translateY(28px);
   transition:
     opacity 1s cubic-bezier(0.22, 1, 0.36, 1),
     transform 1s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-html.js .reveal {
-  opacity: 0;
-  transform: translateY(28px);
-}
-
-html.js .reveal[data-visible="true"] {
+.reveal[data-visible="true"] {
   opacity: 1;
   transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html.js .reveal,
-  html.js .reveal[data-visible="true"] {
+  .reveal,
+  .reveal[data-visible="true"] {
     opacity: 1;
     transform: none;
     transition: none;
